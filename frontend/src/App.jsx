@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+
 function App() {
   const [token, setToken] = useState(localStorage.getItem("token") || "");
   const [authMode, setAuthMode] = useState("login");
@@ -21,7 +23,7 @@ function App() {
     e.preventDefault();
     const endpoint = authMode === "login" ? "/login" : "/register";
 
-    const res = await fetch(`http://127.0.0.1:8000${endpoint}`, {
+    const res = await fetch(`${API_URL}${endpoint}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
@@ -56,7 +58,7 @@ function App() {
 
   // 2. Fetch expenses (with optional category filter)
   async function fetchExpenses(selectedCategory = filterCategory) {
-    let url = "http://127.0.0.1:8000/expenses";
+    let url = `${API_URL}/expenses`;
     if (selectedCategory) {
       url += `?category=${selectedCategory}`;
     }
@@ -70,7 +72,7 @@ function App() {
   }
 
   async function fetchSummary() {
-    const res = await fetch("http://127.0.0.1:8000/expenses/summary", {
+    const res = await fetch(`${API_URL}/expenses/summary`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (res.ok) {
@@ -79,7 +81,7 @@ function App() {
   }
 
   async function handleDelete(id) {
-    const res = await fetch(`http://127.0.0.1:8000/expenses/${id}`, {
+    const res = await fetch(`${API_URL}/expenses/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     });
@@ -104,7 +106,7 @@ function App() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    const res = await fetch("http://127.0.0.1:8000/expenses", {
+    const res = await fetch(`${API_URL}/expenses`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
